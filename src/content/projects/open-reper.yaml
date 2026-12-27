@@ -1,0 +1,14 @@
+title: Open Reper
+type: personal
+client: Proyecto de tesis
+year: 2025
+status: completed
+problem: Recomendar aperturas de ajedrez según el estilo de juego de cada ajedrecista.
+contribution: Desarrollé los modelos de detección de estilo y de recomendación con TensorFlow en un notebook de Jupyter, y la aplicación web con el framework Reflex para mantener todo el código en Python.
+technologies: [Python, TensorFlow, Jupyter, Reflex, Deep Learning]
+demo: https://open-reper-cyan-grass.reflex.run/
+repositories:
+  - { label: Repositorio, url: "https://github.com/JamesDroide/Open_Reper" }
+# image: /img/projects/open-reper.webp
+square: d2
+order: 4

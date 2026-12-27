@@ -1,0 +1,16 @@
+title: Nutricampus
+type: personal
+client: Proyecto universitario
+year: 2024
+status: completed
+problem: Gestión de dietas y rutinas de entrenamiento.
+contribution: Desarrollé el backend con arquitectura de microservicios en Java y Spring Boot y lo integré con un frontend en Angular y TypeScript.
+technologies: [Java, Spring Boot, Microservicios, Angular, TypeScript]
+repositories:
+  - { label: Microservicio de dieta, url: "https://github.com/LuisRz1/Nutricampus-microservicio/tree/despliegue_render_v3" }
+  - { label: Microservicio de rutina, url: "https://github.com/LuisRz1/nutricampus-microservicio-rutina/tree/develop" }
+  - { label: Microservicio de cronograma, url: "https://github.com/LuisRz1/nutricampus-back/tree/despliegue_render_v2" }
+  - { label: Repositorio frontend, url: "https://github.com/DianCarolinee/angular-NutriCampus" }
+# image: /img/projects/nutricampus.webp
+square: h2
+order: 8

@@ -1,0 +1,56 @@
+﻿#contact {
+  .email {
+    font: 500 1.125rem var(--mono);
+    margin-bottom: 4px;
+  }
+  #email {
+    user-select: all;
+    word-break: break-all;
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    list-style: none;
+    margin: 18px 0 8px;
+    padding: 0;
+  }
+  .socials a {
+    color: var(--gold);
+    font-weight: 700;
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+  }
+  form {
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+  }
+  label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin: 12px 0 4px;
+  }
+  input,
+  textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ivory);
+    padding: 11px;
+    font: 400 1rem var(--body);
+    border-radius: var(--radius);
+  }
+  input:focus,
+  textarea:focus {
+    border-color: var(--gold);
+  }
+  .note,
+  .game {
+    font-size: 0.8125rem;
+    margin-top: 12px;
+  }
+}
+

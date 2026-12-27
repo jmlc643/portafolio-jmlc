@@ -1,0 +1,10 @@
+role: Practicante preprofesional · Desarrollador Laravel Junior
+company: Devdatep Consulting
+start: "2025-01"
+end: "2025-03"
+achievements:
+  - Desarrollé endpoints para nuevas funcionalidades de la API con Laravel.
+  - Verifiqué la correcta implementación de los endpoints con pruebas en la herramienta de API testing Bruno.
+technologies: [Laravel, PHP, Bruno]
+square: c1 # alfil blanco
+order: 4

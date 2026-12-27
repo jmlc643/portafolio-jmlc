@@ -1,0 +1,11 @@
+role: Practicante preprofesional · Líder del área de Backend
+company: Devdatep Consulting
+start: "2025-03"
+end: "2025-05"
+achievements:
+  - Participé en las reuniones Daily Scrum para controlar el progreso del área.
+  - Implementé una prueba técnica en Laravel para la adaptación de nuevos integrantes.
+  - Implementé una arquitectura hexagonal en el proyecto, pensando en la escalabilidad a largo plazo.
+technologies: [Laravel, PHP, Arquitectura hexagonal, Scrum]
+square: h1 # torre blanca
+order: 3

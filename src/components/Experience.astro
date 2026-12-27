@@ -1,0 +1,52 @@
+﻿---
+import '../styles/components/experience.css';
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+import ChessIcon from './ChessIcon.astro';
+import { formatMonth, pieceFromSquare } from '../lib/chess';
+
+const roles = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="experience" class="section" data-ply="18" aria-labelledby="experience-title">
+  <div class="column panel">
+    <SectionHead piece="rook" san="Medio juego" title="Experiencia laboral" id="experience-title" />
+    <p class="muted help">Pasa el cursor o enfoca un puesto para ver el detalle y resaltar su pieza en el tablero.</p>
+
+    <ol class="timeline">
+      {roles.map((entry, i) => {
+        const piece = pieceFromSquare(entry.data.square);
+        const end = entry.data.end ? formatMonth(entry.data.end) : 'a la actualidad';
+        return (
+          <li class="milestone" data-milestone data-square={entry.data.square} data-active={i === 0 ? 'true' : 'false'}>
+            <span class="node" aria-hidden="true"><ChessIcon type={piece.type} size={30} /></span>
+            <div class="body">
+              <h3>
+                <button type="button" class="trigger" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`details-${entry.id}`}>
+                  {entry.data.role}
+                </button>
+              </h3>
+              <p class="meta">
+                {entry.data.company} · <time datetime={entry.data.start}>{formatMonth(entry.data.start)}</time> –{' '}
+                {entry.data.end ? <time datetime={entry.data.end}>{end}</time> : end}
+              </p>
+              <div class="details" id={`details-${entry.id}`}>
+                <div class="inner">
+                  <ul class="achievements">
+                    {entry.data.achievements.map((item) => <li>{item}</li>)}
+                  </ul>
+                  {entry.data.technologies.length > 0 && (
+                    <ul class="chips" aria-label="Tecnologías">
+                      {entry.data.technologies.map((tech) => <li>{tech}</li>)}
+                    </ul>
+                  )}
+                  <p class="piece-note">Pieza en el tablero: {piece.label.toLowerCase()} {piece.isWhite ? 'blanco' : 'negro'} ({entry.data.square})</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+﻿#home {
+  .column {
+    padding: 8px 0;
+  }
+  .lead {
+    font-size: 1.125rem;
+    max-width: 46ch;
+    text-shadow: 0 1px 12px #000;
+  }
+  h1 {
+    text-shadow: 0 2px 24px #000;
+  }
+  .hint {
+    margin-top: 28px;
+    font-size: 0.875rem;
+  }
+  @media (max-width: 860px) {
+    & {
+      padding-top: 38vh;
+    }
+  }
+}
+

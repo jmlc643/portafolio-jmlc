@@ -1,0 +1,11 @@
+role: Programador full stack
+company: Inversiones Bullbet S.A.C
+start: "2025-10"
+end: "2025-12"
+achievements:
+  - Implementé Redis para el manejo de surebets, mejorando la velocidad de la recomendación.
+  - Di mantenimiento e implementé nuevas funcionalidades en las aplicaciones de Bullbet y de CCA con Express, React y PHP.
+  - Mantuve extensiones de recolección y creación de surebets y creé nuevas con JavaScript.
+technologies: [Express, React, PHP, Redis, JavaScript]
+square: d1 # dama blanca
+order: 2

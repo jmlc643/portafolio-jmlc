@@ -1,0 +1,103 @@
+﻿#experience {
+  .help {
+    font-size: 0.875rem;
+  }
+  .timeline {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: repeating-linear-gradient(var(--gold) 0 8px, transparent 8px 16px);
+    opacity: 0.5;
+  }
+  .milestone {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    padding-block: 8px;
+  }
+  .node {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: repeating-conic-gradient(#b9ad94 0 25%, #23262d 0 50%) 0 0 / 22px 22px;
+    border: 1px solid var(--line);
+    color: var(--ivory);
+    transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.3s;
+  }
+  .node svg {
+    filter: drop-shadow(0 0 3px #000) drop-shadow(0 1px 0 #000);
+  }
+  .body {
+    min-width: 0;
+    padding: 4px 12px;
+    border-left: 2px solid transparent;
+    transition: background 0.3s, border-color 0.3s, opacity 0.3s;
+  }
+  .trigger {
+    all: unset;
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    box-sizing: border-box;
+    font: inherit;
+    color: inherit;
+  }
+  .trigger:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+  .achievements {
+    margin: 10px 0 0;
+    padding-left: 18px;
+  }
+  .piece-note {
+    margin: 12px 0 0;
+    font: 400 0.75rem var(--mono);
+    color: var(--gold);
+  }
+  .details .inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .js & .details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s var(--ease);
+  }
+  .js & .milestone[data-active='true'] .details {
+    grid-template-rows: 1fr;
+  }
+  .js & .timeline:has([data-active='true']) .milestone[data-active='false'] .body {
+    opacity: 0.55;
+  }
+  .milestone[data-active='true'] .body,
+  .milestone:hover .body {
+    background: var(--gold-soft);
+    border-left-color: var(--gold);
+    opacity: 1;
+  }
+  .milestone[data-active='true'] .node {
+    transform: scale(1.12);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.25), 0 0 24px rgba(200, 164, 92, 0.35);
+  }
+}
+

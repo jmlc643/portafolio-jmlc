@@ -1,5 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  site: 'https://jmlc643.github.io',
+  base: '/portafolio-jmlc',
+  trailingSlash: 'ignore',
+  build: { inlineStylesheets: 'auto' },
+});

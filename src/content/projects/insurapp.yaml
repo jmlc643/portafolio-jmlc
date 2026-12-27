@@ -1,0 +1,13 @@
+title: InsurApp
+type: personal
+client: Proyecto universitario
+year: 2025
+status: completed
+problem: Reserva de campos deportivos desde una aplicación móvil.
+contribution: Desarrollé el backend con Java y Spring Boot, e integré servicios externos como el envío de correos y la pasarela de pagos Stripe.
+technologies: [Java, Spring Boot, Stripe]
+repositories:
+  - { label: Repositorio backend, url: "https://github.com/jmlc643/insurapp-api" }
+# image: /img/projects/insurapp.webp
+square: e2
+order: 5

@@ -1,0 +1,14 @@
+title: Arena Freestyle
+type: work
+client: Devdatep Consulting (prácticas preprofesionales)
+year: 2025
+status: production
+problem: Venta de tickets para eventos de Hip Hop.
+contribution: Desarrollé el backend con PHP y Laravel aplicando arquitectura hexagonal, e integré la pasarela de pagos PayPal y la documentación de APIs con Scramble.
+technologies: [PHP, Laravel, Arquitectura hexagonal, PayPal, Scramble]
+demo: https://arenafreestyle.devdatep.com/
+# IMAGEN: captura del proyecto en public/img/projects/ y descomenta:
+# image: /img/projects/arena-freestyle.webp
+# imageAlt: Captura de Arena Freestyle
+square: h1
+order: 1

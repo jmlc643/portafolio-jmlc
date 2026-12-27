@@ -1,0 +1,20 @@
+﻿---
+import '../styles/components/hero.css';
+import { site } from '../data/site';
+---
+
+<section id="home" class="section" data-ply="0" aria-labelledby="home-title">
+  <div class="column">
+    <p class="san">1. e4 · Abren las blancas</p>
+    <h1 id="home-title">Cada línea de código es <em>una jugada</em></h1>
+    <p class="lead">
+      Soy {site.name}, {site.title.toLowerCase()}. Pienso la arquitectura varios movimientos por delante y
+      construyo productos de principio a fin.
+    </p>
+    <div class="actions">
+      <a class="btn solid" href="#projects">Ver proyectos</a>
+      <a class="btn" href="#contact">Contactarme</a>
+    </div>
+    <p class="muted hint">Baja para jugar la partida.</p>
+  </div>
+</section>

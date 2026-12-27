@@ -1,0 +1,51 @@
+﻿---
+import '../styles/components/contact.css';
+import SectionHead from './SectionHead.astro';
+import { site } from '../data/site';
+const formAction = site.formAction;
+---
+
+<section id="contact" class="section" data-ply="33" aria-labelledby="contact-title">
+  <div class="column panel">
+    <SectionHead piece="queen" san="17. Td8# · Jaque mate" title="Tu turno" id="contact-title" />
+    <p>¿Una vacante o un proyecto freelance? Escríbeme.</p>
+    <p class="email"><span id="email">{site.email}</span></p>
+    <div class="actions">
+      <button class="btn" id="copy-email" type="button">Copiar correo</button>
+      <a class="btn" href={`mailto:${site.email}`}>Abrir mi correo</a>
+    </div>
+    <p class="sr-only" id="copy-status" role="status"></p>
+
+    <ul class="socials" aria-label="Redes">
+      {site.socials.map((social) => (
+        <li><a href={social.url} target="_blank" rel="noopener noreferrer">{social.name}<span class="sr-only"> (abre en otra pestaña)</span> ↗</a></li>
+      ))}
+    </ul>
+
+    <form id="contact-form" action={formAction} method="post" novalidate={!formAction}>
+      <div>
+        <label for="field-name">Nombre</label>
+        <input id="field-name" name="name" autocomplete="name" required />
+      </div>
+      <div>
+        <label for="field-email">Correo</label>
+        <input id="field-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div>
+        <label for="field-message">Mensaje</label>
+        <textarea id="field-message" name="message" rows="4" required></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn solid" type="submit" disabled={!formAction}>Enviar mensaje</button>
+      </div>
+      {!formAction && (
+        <p class="muted note">
+          El formulario aún no está conectado a un servicio de envío, por eso está desactivado. Mientras tanto,
+          escríbeme al correo de arriba.
+        </p>
+      )}
+    </form>
+
+    <p class="muted game">La partida: {site.game}</p>
+  </div>
+</section>

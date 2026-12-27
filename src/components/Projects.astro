@@ -1,0 +1,81 @@
+---
+import '../styles/components/projects.css';
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+import ChessIcon from './ChessIcon.astro';
+import { PROJECT_STATUS, pieceFromSquare } from '../lib/chess';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const tabs = [
+  { id: 'work', label: 'Laborales', piece: 'king' as const },
+  { id: 'personal', label: 'Personales', piece: 'pawn' as const },
+];
+---
+
+<section id="projects" class="section" data-ply="27" aria-labelledby="projects-title">
+  <div class="column panel">
+    <SectionHead piece="pawn" san="La combinación" title="Proyectos" id="projects-title" />
+
+    <div class="tabs" role="tablist" aria-label="Tipo de proyecto">
+      {tabs.map((tab, i) => (
+        <button role="tab" type="button" id={`tab-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`panel-${tab.id}`} tabindex={i === 0 ? 0 : -1}>
+          <ChessIcon type={tab.piece} size={20} /> {tab.label}
+        </button>
+      ))}
+    </div>
+
+    {tabs.map((tab, i) => (
+      <div role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} hidden={i !== 0}>
+        {allProjects.filter((entry) => entry.data.type === tab.id).map((entry) => {
+          const project = entry.data;
+          const piece = pieceFromSquare(project.square);
+          const status = PROJECT_STATUS[project.status];
+          return (
+            <article class="card" data-project data-square={project.square} tabindex="-1">
+              <div class="media">
+                {/*
+                  IMAGEN DEL PROYECTO (PLANTILLA): define `image` en el archivo YAML del proyecto
+                  (src/content/projects/*.yaml) con una captura 16:10 (~1200x750, .webp) guardada
+                  en public/img/projects/. Sin `image` se muestra este marcador.
+                */}
+                {project.image ? (
+                  <img src={`${base}${project.image}`} alt={project.imageAlt ?? `Captura de ${project.title}`} width="1200" height="750" loading="lazy" decoding="async" />
+                ) : (
+                  <div class="placeholder" role="img" aria-label={`Espacio reservado para la captura de ${project.title}`}>
+                    <ChessIcon type={piece.type} size={44} />
+                    <span>Captura del proyecto<br /><small>1200 × 750 · public/img/projects/</small></span>
+                  </div>
+                )}
+                <span class={`status status-${project.status}`}>{status.label}</span>
+              </div>
+              <div class="info">
+                <h3>{project.title}</h3>
+                <p class="muted meta">
+                  {project.client ? `${project.client} · ` : 'Proyecto propio · '}{project.year} · <span class="mono">{status.move}</span>
+                </p>
+                <dl>
+                  {project.problem && (<><dt>Problema</dt><dd>{project.problem}</dd></>)}
+                  <dt>Mi aporte</dt><dd>{project.contribution}</dd>
+                  {project.result && (<><dt>Resultado</dt><dd>{project.result}</dd></>)}
+                  {project.learning && (<><dt>Lo que aprendí</dt><dd>{project.learning}</dd></>)}
+                </dl>
+                <ul class="chips" aria-label="Tecnologías">
+                  {project.technologies.map((tech) => <li>{tech}</li>)}
+                </ul>
+                {(project.demo || project.repositories.length > 0) && (
+                  <div class="links">
+                    {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Ver demo<span class="sr-only"> de {project.title} (abre en otra pestaña)</span> ↗</a>}
+                    {project.repositories.map((repo) => (
+                      <a href={repo.url} target="_blank" rel="noopener noreferrer">{repo.label}<span class="sr-only"> de {project.title} (abre en otra pestaña)</span> ↗</a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</section>

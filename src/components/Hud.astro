@@ -1,0 +1,14 @@
+﻿---
+import '../styles/components/hud.css';
+import ChessIcon from './ChessIcon.astro';
+---
+
+<!-- The 3D board (phase 2) mounts on #board. Without WebGL, the canvas and this panel stay hidden. -->
+<canvas id="board" aria-hidden="true"></canvas>
+
+<aside id="hud" aria-label="Partida de la Ópera" hidden>
+  <p class="hud-title"><ChessIcon type="knight" size={16} /> Partida de la Ópera · Morphy, 1858</p>
+  <output id="move" aria-live="off">Posición inicial</output>
+  <div id="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+  <button id="toggle-board" type="button" aria-pressed="false">Ver solo el tablero</button>
+</aside>

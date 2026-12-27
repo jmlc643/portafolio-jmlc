@@ -1,0 +1,39 @@
+﻿---
+import '../styles/components/about.css';
+import SectionHead from './SectionHead.astro';
+import ChessIcon from './ChessIcon.astro';
+import { site } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section id="about" class="section" data-ply="8" aria-labelledby="about-title">
+  <div class="column panel">
+    <SectionHead piece="knight" san="Apertura" title="Sobre mí" id="about-title" />
+
+    <figure class="portrait">
+      {site.photo ? (
+        <img src={`${base}${site.photo}`} alt={`Retrato de ${site.name}`} width="800" height="1000" loading="lazy" decoding="async" />
+      ) : (
+        <div class="placeholder" role="img" aria-label="Espacio reservado para tu foto de perfil">
+          <ChessIcon type="king" size={56} />
+          <span>Tu foto aquí<br /><small>800 × 1000 · public/img/profile.webp</small></span>
+        </div>
+      )}
+    </figure>
+
+    {site.about.map((paragraph) => <p>{paragraph}</p>)}
+
+    <ul class="skills">
+      {site.skills.map((skill) => (
+        <li class="skill" tabindex="0" data-piece={skill.piece}>
+          <span class="icon"><ChessIcon type={skill.piece} size={30} /></span>
+          <span class="text">
+            <strong>{skill.area}</strong>
+            <span>{skill.items}</span>
+            <em>{skill.note}</em>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

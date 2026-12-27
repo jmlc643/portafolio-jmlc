@@ -1,0 +1,13 @@
+title: Supremacía Clásica
+type: personal
+year: 2026
+status: completed
+problem: Visualizar las estadísticas del clásico del fútbol peruano entre Alianza Lima y Universitario, con datos de RSSSF.
+contribution: Aplicación web en React con gráficos interactivos (Recharts) y Tailwind CSS. Para extraer los datos usé Vercel Serverless Functions y middlewares de Vite que simulan un backend local.
+technologies: [React, Recharts, Tailwind CSS, Vite, Vercel Serverless]
+demo: https://supremacia-clasica.vercel.app/
+repositories:
+  - { label: Repositorio, url: "https://github.com/jmlc643/supremacia-clasica" }
+# image: /img/projects/supremacia-clasica.webp
+square: a2
+order: 1

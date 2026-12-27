@@ -1,0 +1,29 @@
+﻿---
+import '../styles/components/header.css';
+import ChessIcon from './ChessIcon.astro';
+import { site } from '../data/site';
+
+const links = [
+  { href: '#home', label: 'Inicio' },
+  { href: '#about', label: 'Sobre mí' },
+  { href: '#experience', label: 'Experiencia' },
+  { href: '#projects', label: 'Proyectos' },
+  { href: '#contact', label: 'Contacto' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="#home" aria-label={`${site.name}, ir al inicio`}>
+      <ChessIcon type="knight" size={26} />
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        {links.map((link) => (
+          <li><a href={link.href} data-nav>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

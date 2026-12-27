@@ -1,0 +1,21 @@
+﻿---
+import '../styles/components/section-head.css';
+import ChessIcon from './ChessIcon.astro';
+import type { Piece } from '../lib/chess';
+
+interface Props {
+  piece: Piece;
+  san: string;
+  title: string;
+  id?: string;
+}
+const { piece, san, title, id } = Astro.props;
+---
+
+<header class="section-head">
+  <span class="tile" aria-hidden="true"><ChessIcon type={piece} size={34} /></span>
+  <div>
+    <p class="san">{san}</p>
+    <h2 id={id}>{title}</h2>
+  </div>
+</header>

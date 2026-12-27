@@ -1,0 +1,14 @@
+title: Twitbet
+type: personal
+year: 2026
+status: completed
+problem: Ligas privadas de apuestas deportivas (predicciones) entre amigos.
+contribution: Backend en Gin con arquitectura hexagonal, Brevo para correos, Cloudinary para imágenes, PostgreSQL para datos históricos, Redis para sesiones, códigos OTP y caché, y Gorilla WebSocket para notificaciones en tiempo real. Frontend en React con Tailwind CSS, Zustand y Zod.
+technologies: [Go, Gin, React, PostgreSQL, Redis, WebSocket, Zustand, Zod, Tailwind CSS]
+demo: https://twitbet.vercel.app/
+repositories:
+  - { label: Repositorio backend, url: "https://github.com/jmlc643/twitbet-backend" }
+  - { label: Repositorio frontend, url: "https://github.com/jmlc643/twitbet-frontend" }
+# image: /img/projects/twitbet.webp
+square: b2
+order: 2

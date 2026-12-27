@@ -1,0 +1,12 @@
+role: Jefe del área de sistemas
+company: Inversiones Bullbet S.A.C
+start: "2025-12"
+end: "2026-10"
+achievements:
+  - Lideré y supervisé la migración de las tecnologías de Bullbet a Gin (backend) y React (frontend), a cargo de 7 practicantes en distintas etapas.
+  - Implementé nuevas funcionalidades en la migración, como el administrativo financiero para franquicias, la mayor novedad de la aplicación, que automatizó un proceso delicado de la empresa.
+  - Construí extensiones de recolección de historial de apuestas, recargas y retiros con TypeScript, usando el patrón Strategy para hacerlas escalables.
+  - Dejé las bases de la migración a microservicios en el backend, con el API Gateway y los microservicios de autenticación y franquicias como guía para los siguientes programadores.
+technologies: [Go, Gin, React, TypeScript, Microservicios, API Gateway]
+square: e1 # rey blanco
+order: 1
