@@ -31,20 +31,40 @@ const tabs = [
           const project = entry.data;
           const piece = pieceFromSquare(project.square);
           const status = PROJECT_STATUS[project.status];
+          const isPortrait = project.orientation === 'portrait';
           return (
             <article class="card" data-project data-square={project.square} tabindex="-1">
-              <div class="media">
-                {/*
-                  IMAGEN DEL PROYECTO (PLANTILLA): define `image` en el archivo YAML del proyecto
-                  (src/content/projects/*.yaml) con una captura 16:10 (~1200x750, .webp) guardada
-                  en public/img/projects/. Sin `image` se muestra este marcador.
-                */}
+              <div class:list={['media', { 'media-portrait': isPortrait }]}>
                 {project.image ? (
-                  <img src={`${base}${project.image}`} alt={project.imageAlt ?? `Captura de ${project.title}`} width="1200" height="750" loading="lazy" decoding="async" />
+                  <img
+                    src={`${base}${project.image}`}
+                    alt={project.imageAlt ?? `Captura de ${project.title}`}
+                    width={isPortrait ? 540 : 1200}
+                    height={isPortrait ? 1140 : 750}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : project.noScreenshot ? (
+                  <div class="blueprint" role="img" aria-label={project.imageAlt ?? `Esquema de arquitectura de ${project.title}`}>
+                    <div class="blueprint-head">
+                      <ChessIcon type={piece.type} size={28} />
+                      <span>{project.coverTitle ?? 'Arquitectura Técnica'}</span>
+                    </div>
+                    <ul class="blueprint-nodes">
+                      {(project.architectureNodes.length > 0 ? project.architectureNodes : project.technologies.slice(0, 4)).map((node) => (
+                        <li>{node}</li>
+                      ))}
+                    </ul>
+                    {project.coverNote && <p class="blueprint-note">{project.coverNote}</p>}
+                  </div>
                 ) : (
                   <div class="placeholder" role="img" aria-label={`Espacio reservado para la captura de ${project.title}`}>
-                    <ChessIcon type={piece.type} size={44} />
-                    <span>Captura del proyecto<br /><small>1200 × 750 · public/img/projects/</small></span>
+                    <ChessIcon type={piece.type} size={isPortrait ? 36 : 44} />
+                    <span>
+                      {isPortrait ? 'Captura móvil (vertical)' : 'Captura del proyecto'}
+                      <br />
+                      <small>{isPortrait ? '540 × 1140 · 9:19' : '1200 × 750 · 16:10'} · public/img/projects/</small>
+                    </span>
                   </div>
                 )}
                 <span class={`status status-${project.status}`}>{status.label}</span>

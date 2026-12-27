@@ -9,6 +9,8 @@ technologies: [Java, Spring Boot, Kotlin, Jetpack Compose]
 repositories:
   - { label: Repositorio backend, url: "https://github.com/Frankcb04/TurismoDias-API" }
   - { label: Repositorio frontend, url: "https://github.com/Flavicox18/TDapp" }
-# image: /img/projects/tdapp.webp
+image: /img/projects/tdapp.webp
+orientation: portrait
+imageAlt: Aplicación móvil en Jetpack Compose y API Spring Boot de seguimiento de pedidos en TDApp
 square: g2
 order: 7

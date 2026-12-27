@@ -9,6 +9,7 @@ demo: https://twitbet.vercel.app/
 repositories:
   - { label: Repositorio backend, url: "https://github.com/jmlc643/twitbet-backend" }
   - { label: Repositorio frontend, url: "https://github.com/jmlc643/twitbet-frontend" }
-# image: /img/projects/twitbet.webp
+image: /img/projects/twitbet.webp
+imageAlt: Interfaz web de ligas privadas y predicciones deportivas en Twitbet
 square: b2
 order: 2

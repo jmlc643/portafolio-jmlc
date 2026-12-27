@@ -50,11 +50,93 @@
     background: #0b0d10;
   }
   .media img,
-  .placeholder {
+  .placeholder,
+  .blueprint {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+  .media.media-portrait {
+    aspect-ratio: auto;
+    min-height: 360px;
+    padding: 20px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(200, 164, 92, 0.14), transparent 65%),
+      repeating-conic-gradient(rgba(255, 255, 255, 0.035) 0 25%, transparent 0 50%) 0 0 / 36px 36px,
+      #0b0d10;
+  }
+  .media.media-portrait img {
+    width: auto;
+    height: auto;
+    max-height: 380px;
+    max-width: min(220px, 72%);
+    object-fit: contain;
+    border-radius: 16px;
+    border: 1px solid rgba(200, 164, 92, 0.48);
+    box-shadow:
+      0 16px 38px rgba(0, 0, 0, 0.8),
+      0 0 0 4px rgba(13, 15, 18, 0.9);
+  }
+  .media.media-portrait .placeholder {
+    width: 176px;
+    height: auto;
+    aspect-ratio: 9 / 18.5;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px dashed var(--gold);
+    background: rgba(13, 15, 18, 0.88);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  }
+  .blueprint {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 18px 18px;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(200, 164, 92, 0.16), transparent 68%),
+      repeating-conic-gradient(rgba(200, 164, 92, 0.045) 0 25%, transparent 0 50%) 0 0 / 36px 36px,
+      #0c0f13;
+  }
+  .blueprint-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font: 500 0.78rem var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .blueprint-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 92%;
+  }
+  .blueprint-nodes li {
+    font: 500 0.74rem var(--mono);
+    color: var(--ivory);
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    background: rgba(18, 22, 28, 0.88);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  .blueprint-note {
+    margin: 2px 0 0;
+    font: 400 0.75rem var(--body);
+    color: var(--muted);
+    text-align: center;
+    max-width: 44ch;
   }
   .placeholder {
     display: grid;

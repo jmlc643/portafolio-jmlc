@@ -8,6 +8,7 @@ technologies: [React, Recharts, Tailwind CSS]
 demo: https://civ-statistic.vercel.app/
 repositories:
   - { label: Repositorio, url: "https://github.com/jmlc643/civ-statistic" }
-# image: /img/projects/civ-statistic.webp
+image: /img/projects/civ-statistic.webp
+imageAlt: Gráficos interactivos de análisis de partida de Civilization VI en Civ Statistic
 square: c2
 order: 3

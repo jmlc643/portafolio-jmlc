@@ -9,6 +9,7 @@ technologies: [Python, TensorFlow, Jupyter, Reflex, Deep Learning]
 demo: https://open-reper-cyan-grass.reflex.run/
 repositories:
   - { label: Repositorio, url: "https://github.com/JamesDroide/Open_Reper" }
-# image: /img/projects/open-reper.webp
+image: /img/projects/open-reper.webp
+imageAlt: Recomendador de aperturas de ajedrez con Deep Learning en Open Reper
 square: c1
 order: 4

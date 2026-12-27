@@ -1,0 +1,14 @@
+title: Bullbet
+type: work
+client: Inversiones Bullbet S.A.C
+year: 2026
+status: production
+problem: La versión anterior del escáner deportivo de surebets estaba hecha con PHP nativo en frontend y Express sin estructura en backend, lo que volvía la plataforma lenta y difícil de mantener o escalar para el equipo.
+contribution: Lideré al equipo que reconstruyó desde cero la versión actual con Go (Gin Gonic) en backend y React en frontend. Implementamos WebSockets para entregar surebets en tiempo real, RabbitMQ para eventos, Redis para almacenamiento rápido de surebets, MySQL para datos transaccionales y MongoDB para datos complementarios.
+result: Plataforma en producción con entrega de surebets en tiempo real y una arquitectura limpia y escalable para futuros desarrollos.
+technologies: [Go, Gin, React, TypeScript, WebSockets, RabbitMQ, Redis, MySQL, MongoDB]
+demo: https://bullbet.com.pe/
+image: /img/projects/bullbet.webp
+imageAlt: Plataforma pública de escáner de surebets Bullbet
+square: d1
+order: 1

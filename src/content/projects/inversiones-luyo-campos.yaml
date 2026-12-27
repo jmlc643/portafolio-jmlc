@@ -1,0 +1,21 @@
+title: Inversiones Luyo Campos
+type: personal
+client: Negocio familiar · Proyecto propio
+year: 2026
+status: development
+problem: Digitalizar y centralizar el catálogo de productos y la operación comercial del negocio en una aplicación web moderna.
+contribution: Diseñé y desarrollé la aplicación junto con un practicante bajo mi supervisión, revisando sus entregas e implementando módulos clave. Construimos el backend con NestJS, el frontend con React + Vite y persistencia híbrida en MySQL y MongoDB; actualmente desarrollo el proceso ETL para migrar la base de datos de productos y desplegar un entorno de pruebas.
+technologies: [NestJS, TypeScript, React, Vite, MySQL, MongoDB, ETL]
+# demo: https://...
+# image: /img/projects/inversiones-luyo-campos.webp
+noScreenshot: true
+coverTitle: En desarrollo · Captura en proceso
+coverNote: Actualmente completando el proceso ETL de migración de productos previo al despliegue de pruebas.
+architectureNodes:
+  - Backend · NestJS
+  - Frontend · React + Vite
+  - BD · MySQL + MongoDB
+  - Migración · Proceso ETL
+imageAlt: Esquema en desarrollo de la aplicación web para Inversiones Luyo Campos
+square: f1
+order: 0

@@ -12,5 +12,14 @@ repositories:
   - { label: Microservicio de cronograma, url: "https://github.com/LuisRz1/nutricampus-back/tree/despliegue_render_v2" }
   - { label: Repositorio frontend, url: "https://github.com/DianCarolinee/angular-NutriCampus" }
 # image: /img/projects/nutricampus.webp
+noScreenshot: true
+coverTitle: Arquitectura de Microservicios
+coverNote: Proyecto académico universitario · Código fuente disponible en los 4 repositorios inferiores.
+architectureNodes:
+  - MS Dieta · Spring Boot
+  - MS Rutina · Spring Boot
+  - MS Cronograma · Spring Boot
+  - Frontend · Angular
+imageAlt: Esquema de microservicios de la plataforma académica Nutricampus
 square: h2
 order: 8

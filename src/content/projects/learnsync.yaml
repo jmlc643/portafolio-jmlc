@@ -2,13 +2,16 @@ title: Learnsync
 type: personal
 client: Proyecto universitario
 year: 2023
-status: completed
+status: development
 problem: Comunicar a estudiantes de primeros ciclos con los de últimos ciclos mediante foros.
 contribution: Desarrollé el backend con Java y Spring Boot y lo integré con un frontend en Angular y TypeScript.
+result: Primera versión funcional desplegada; actualmente el proyecto se encuentra en reconstrucción.
 technologies: [Java, Spring Boot, Angular, TypeScript]
+demo: https://velvety-dusk-4569ef.netlify.app/
 repositories:
   - { label: Repositorio backend, url: "https://github.com/77paucar/learnsyncINSO" }
   - { label: Repositorio frontend, url: "https://github.com/jmlc643/LandingPageINSO" }
-# image: /img/projects/learnsync.webp
+image: /img/projects/learnsync.webp
+imageAlt: Plataforma web de foros estudiantiles Learnsync
 square: a7
 order: 9

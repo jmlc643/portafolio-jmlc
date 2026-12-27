@@ -1,0 +1,13 @@
+title: CCA Corps
+type: work
+client: Inversiones Bullbet S.A.C
+year: 2025
+status: production
+problem: Mantener operativa y estable una plataforma de escáner deportivo de surebets construida sobre una base legacy (Express en backend y una versión antigua de React en frontend), junto con su panel administrativo y su academia web.
+contribution: Realicé mantenimiento correctivo y evolutivo sobre el escáner principal y su sistema administrativo (Express y React legacy), optimicé el flujo de recomendación de surebets con Redis y di soporte y mejoras continuas a su plataforma de academia en WordPress.
+technologies: [Express, React, JavaScript, Redis, WordPress]
+demo: https://ccacorps.com/
+image: /img/projects/cca.webp
+imageAlt: Plataforma pública y academia de CCA Corps
+square: e1
+order: 2
