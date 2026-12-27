@@ -298,14 +298,14 @@ export function createChessScene(canvas: HTMLCanvasElement): ChessSceneContext |
     const isBoardOnly = document.body.classList.contains('board-only');
 
     if (isBoardOnly) {
-      camera.fov = isDesktop ? 34 : 46;
+      camera.fov = isDesktop ? 34 : 48;
       camera.clearViewOffset();
     } else if (isDesktop) {
       camera.fov = 34;
       camera.setViewOffset(width, height, -width * 0.23, -height * 0.01, width, height);
     } else {
-      camera.fov = width / height < 0.6 ? 54 : 46;
-      camera.setViewOffset(width, height, 0, height * 0.22, width, height);
+      camera.fov = 48;
+      camera.setViewOffset(width, height, 0, height * 0.23, width, height);
     }
 
     camera.updateProjectionMatrix();

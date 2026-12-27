@@ -1,4 +1,4 @@
-﻿#experience {
+#experience {
   .help {
     font-size: 0.875rem;
   }
@@ -98,6 +98,31 @@
     transform: scale(1.12);
     border-color: var(--gold);
     box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.25), 0 0 24px rgba(200, 164, 92, 0.35);
+  }
+  @media (max-width: 480px) {
+    .timeline::before {
+      left: 17px;
+    }
+    .milestone {
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+    }
+    .node {
+      width: 36px;
+      height: 36px;
+      background-size: 18px 18px;
+    }
+    .node svg {
+      width: 24px;
+      height: 24px;
+    }
+    .body {
+      padding: 4px 8px;
+    }
+    .achievements {
+      padding-left: 16px;
+      font-size: 0.9rem;
+    }
   }
 }
 

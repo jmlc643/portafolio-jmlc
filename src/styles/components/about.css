@@ -1,4 +1,4 @@
-﻿#about {
+#about {
   .portrait {
     float: right;
     width: 112px;
@@ -94,6 +94,17 @@
     .text em {
       max-height: none;
       opacity: 1;
+    }
+  }
+  @media (max-width: 480px) {
+    .portrait {
+      float: none;
+      width: 108px;
+      margin: 0 0 14px;
+    }
+    .skill {
+      gap: 10px;
+      padding: 8px 10px;
     }
   }
 }

@@ -1,6 +1,6 @@
 #contact {
   .email {
-    font: 500 1.125rem var(--mono);
+    font: 500 clamp(0.82rem, 3.6vw, 1.125rem) var(--mono);
     margin-bottom: 4px;
   }
   #email {

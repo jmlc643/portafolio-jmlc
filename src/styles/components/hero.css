@@ -1,4 +1,4 @@
-﻿#home {
+#home {
   .column {
     padding: 8px 0;
   }
@@ -16,7 +16,14 @@
   }
   @media (max-width: 860px) {
     & {
-      padding-top: 38vh;
+      padding-top: 41vh;
+    }
+    .lead {
+      font-size: 1rem;
+    }
+    .hint {
+      margin-top: 18px;
+      font-size: 0.8125rem;
     }
   }
 }

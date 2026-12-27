@@ -1,4 +1,4 @@
-﻿#projects {
+#projects {
   .tabs {
     display: flex;
     gap: 8px;
@@ -122,6 +122,21 @@
     min-height: 32px;
     display: inline-flex;
     align-items: center;
+  }
+  @media (max-width: 480px) {
+    .tabs {
+      gap: 6px;
+    }
+    .tabs button {
+      font-size: 0.8125rem;
+      padding: 8px 6px;
+      gap: 6px;
+    }
+    .card:hover,
+    .card:focus-within,
+    .card[data-active='true'] {
+      padding-left: 8px;
+    }
   }
 }
 

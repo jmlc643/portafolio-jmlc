@@ -48,7 +48,7 @@ export function createScrollController(
         const ply = Number(section.dataset.ply ?? 0);
         if (idx === 0) return [0, ply] as const;
         if (idx === sections.length - 1) return [maxScroll, ply] as const;
-        const rawY = Math.min(maxScroll - 1, Math.max(prevY + 1, section.offsetTop - window.innerHeight * 0.22));
+        const rawY = Math.max(prevY, Math.min(maxScroll, section.offsetTop - window.innerHeight * 0.22));
         prevY = rawY;
         return [rawY, ply] as const;
       });

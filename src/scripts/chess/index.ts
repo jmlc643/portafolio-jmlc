@@ -73,16 +73,19 @@ function drawMiniBoard(
 
   const size = miniCanvas.width;
   const cell = size / 8;
+  const safePly = Math.max(0, Math.min(OPERA_GAME.length, Math.round(plyNumber)));
   ctx2d.clearRect(0, 0, size, size);
 
   let fromFile = -1;
   let fromRank = -1;
   let toFile = -1;
   let toRank = -1;
-  if (plyNumber >= 1) {
-    const primaryMove = OPERA_GAME[plyNumber - 1]!.moves[0]!;
-    [fromFile, fromRank] = parseSquare(primaryMove.slice(0, 2));
-    [toFile, toRank] = parseSquare(primaryMove.slice(2, 4));
+  if (safePly >= 1) {
+    const primaryMove = OPERA_GAME[safePly - 1]?.moves[0];
+    if (primaryMove) {
+      [fromFile, fromRank] = parseSquare(primaryMove.slice(0, 2));
+      [toFile, toRank] = parseSquare(primaryMove.slice(2, 4));
+    }
   }
 
   for (let file = 0; file < 8; file++) {
@@ -98,7 +101,7 @@ function drawMiniBoard(
         ctx2d.fillRect(drawX, drawY, cell, cell);
       }
 
-      if (plyNumber === OPERA_GAME.length && file === 4 && rank === 7) {
+      if (safePly === OPERA_GAME.length && file === 4 && rank === 7) {
         ctx2d.fillStyle = 'rgba(208, 69, 58, 0.65)';
         ctx2d.fillRect(drawX, drawY, cell, cell);
       }
@@ -110,8 +113,8 @@ function drawMiniBoard(
   ctx2d.font = `${Math.round(cell * 0.78)}px "Segoe UI Symbol", "Apple Symbols", sans-serif`;
 
   for (const piece of records) {
-    const state = piece.history[plyNumber]!;
-    if (!state.alive) continue;
+    const state = piece.history[safePly];
+    if (!state || !state.alive) continue;
     const cx = (state.x + 0.5) * cell;
     const cy = (7 - state.y + 0.54) * cell;
 
@@ -128,6 +131,8 @@ function drawMiniBoard(
 
 export async function mountChessExperience(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>('#board');
+  const boardStage = document.querySelector<HTMLElement>('#board-stage');
+  const chessDock = document.querySelector<HTMLElement>('#chess-dock');
   const hud = document.querySelector<HTMLElement>('#hud');
   const moveOutput = document.querySelector<HTMLElement>('#move');
   const commentOutput = document.querySelector<HTMLElement>('#move-comment');
@@ -145,7 +150,7 @@ export async function mountChessExperience(): Promise<void> {
   if (!maybeCtx) {
     document.documentElement.classList.add('no-webgl');
     canvas.hidden = true;
-    if (hud) hud.hidden = true;
+    if (chessDock) chessDock.hidden = true;
     return;
   }
   const ctx = maybeCtx;
@@ -160,7 +165,7 @@ export async function mountChessExperience(): Promise<void> {
 
   let running = false;
   let rafId = 0;
-  let lastTime = performance.now();
+  let lastTime = -1;
   let wakeUntil = performance.now() + 1200;
   let requestWake: (durationMs?: number) => void = () => {};
 
@@ -174,7 +179,7 @@ export async function mountChessExperience(): Promise<void> {
   let highlightedSquare: string | null = null;
 
   document.documentElement.classList.add('webgl-ready');
-  if (hud) hud.hidden = false;
+  if (chessDock) chessDock.hidden = false;
 
   const syncHud = (plyCursor: number) => {
     const { plyNumber, moveText, comment } = formatPlyLabel(plyCursor);
@@ -230,6 +235,37 @@ export async function mountChessExperience(): Promise<void> {
   let smoothPointerX = 0;
   let smoothPointerY = 0;
 
+  let dragOrbitAzimuth = 0;
+  let dragOrbitElevation = 0;
+  let smoothDragAzimuth = 0;
+  let smoothDragElevation = 0;
+  let isDraggingBoard = false;
+  let lastDragX = 0;
+  let lastDragY = 0;
+
+  boardStage?.addEventListener('pointerdown', (event) => {
+    if (!document.body.classList.contains('board-only')) return;
+    isDraggingBoard = true;
+    lastDragX = event.clientX;
+    lastDragY = event.clientY;
+  });
+
+  window.addEventListener(
+    'pointerup',
+    () => {
+      isDraggingBoard = false;
+    },
+    { passive: true },
+  );
+
+  window.addEventListener(
+    'pointercancel',
+    () => {
+      isDraggingBoard = false;
+    },
+    { passive: true },
+  );
+
   document.addEventListener('chess:highlight', ((event: CustomEvent<{ square: string | null }>) => {
     highlightedSquare = event.detail.square;
     syncHud(curPly);
@@ -239,6 +275,16 @@ export async function mountChessExperience(): Promise<void> {
   window.addEventListener(
     'pointermove',
     (event) => {
+      if (isDraggingBoard && document.body.classList.contains('board-only')) {
+        const dx = event.clientX - lastDragX;
+        const dy = event.clientY - lastDragY;
+        lastDragX = event.clientX;
+        lastDragY = event.clientY;
+        dragOrbitAzimuth -= dx * 0.0065;
+        dragOrbitElevation = Math.max(-2.2, Math.min(3.5, dragOrbitElevation + dy * 0.018));
+        requestWake(900);
+        return;
+      }
       pointerX = event.clientX / window.innerWidth - 0.5;
       pointerY = event.clientY / window.innerHeight - 0.5;
       if (!ctx.reducedMotion) requestWake(700);
@@ -256,8 +302,12 @@ export async function mountChessExperience(): Promise<void> {
   );
 
   document.addEventListener('chess:board-mode', () => {
+    if (!document.body.classList.contains('board-only')) {
+      dragOrbitAzimuth = 0;
+      dragOrbitElevation = 0;
+    }
     ctx.resize();
-    requestWake(800);
+    requestWake(900);
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -277,11 +327,12 @@ export async function mountChessExperience(): Promise<void> {
       return;
     }
 
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    const rawDt = lastTime < 0 ? 1 / 60 : (now - lastTime) / 1000;
+    const dt = Math.max(0, Math.min(0.05, rawDt));
     lastTime = now;
     const blend = ctx.reducedMotion ? 1 : 1 - Math.exp(-dt * 7.5);
 
-    const targetPly = scrollController.getTargetPly();
+    const targetPly = Math.max(0, Math.min(OPERA_GAME.length, scrollController.getTargetPly()));
     if (ctx.reducedMotion) {
       curPly = Math.round(targetPly);
     } else {
@@ -290,11 +341,14 @@ export async function mountChessExperience(): Promise<void> {
         curPly = targetPly;
       }
     }
+    curPly = Math.max(0, Math.min(OPERA_GAME.length, curPly));
 
     smoothPointerX += (pointerX - smoothPointerX) * blend;
     smoothPointerY += (pointerY - smoothPointerY) * blend;
+    smoothDragAzimuth += (dragOrbitAzimuth - smoothDragAzimuth) * blend;
+    smoothDragElevation += (dragOrbitElevation - smoothDragElevation) * blend;
 
-    const plyIdx = Math.min(Math.floor(curPly), OPERA_GAME.length - 1);
+    const plyIdx = Math.max(0, Math.min(Math.floor(curPly), OPERA_GAME.length - 1));
     const frac = Math.max(0, Math.min(1, curPly - plyIdx));
     const easedFrac = easeInOutCubic(frac);
 
@@ -317,8 +371,9 @@ export async function mountChessExperience(): Promise<void> {
         actor.bodyMesh.material = desiredMat;
       }
 
-      const stepA = actor.record.history[plyIdx]!;
-      const stepB = actor.record.history[plyIdx + 1]!;
+      const stepA = actor.record.history[plyIdx];
+      if (!stepA) continue;
+      const stepB = actor.record.history[plyIdx + 1] ?? stepA;
       const hoverLift = ctx.reducedMotion ? 0 : actor.highlightWeight * 0.24;
 
       actor.group.rotation.set(0, 0, 0);
@@ -420,9 +475,16 @@ export async function mountChessExperience(): Promise<void> {
     const parallaxAzimuth = ctx.reducedMotion ? 0 : smoothPointerX * 0.2;
     const parallaxElevation = ctx.reducedMotion ? 0 : -smoothPointerY * 0.45;
 
-    const azimuth = -0.52 + progress * 0.98 + parallaxAzimuth;
-    const distance = 14.3 - progress * 1.45 - dramaZoom * 3.1;
-    const height = 8.45 - Math.sin(progress * Math.PI) * 1.25 - dramaZoom * 1.55 + parallaxElevation;
+    const isDesktop = window.innerWidth > 860;
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const portraitScale = isDesktop ? 1 : Math.max(1.06, Math.min(1.62, 0.72 / aspect));
+
+    const azimuth = -0.52 + progress * 0.98 + parallaxAzimuth + smoothDragAzimuth;
+    const distance = (14.3 - progress * 1.45 - dramaZoom * 3.1) * portraitScale;
+    const height =
+      (8.45 - Math.sin(progress * Math.PI) * 1.25 - dramaZoom * 1.55) * portraitScale +
+      parallaxElevation +
+      smoothDragElevation;
 
     const baseLookX = 0;
     const baseLookZ = -progress * 0.95;
@@ -441,7 +503,10 @@ export async function mountChessExperience(): Promise<void> {
 
     const plyStillMoving = Math.abs(targetPly - curPly) > 0.0005;
     const pointerStillMoving =
-      Math.abs(pointerX - smoothPointerX) > 0.002 || Math.abs(pointerY - smoothPointerY) > 0.002;
+      Math.abs(pointerX - smoothPointerX) > 0.002 ||
+      Math.abs(pointerY - smoothPointerY) > 0.002 ||
+      Math.abs(dragOrbitAzimuth - smoothDragAzimuth) > 0.002 ||
+      Math.abs(dragOrbitElevation - smoothDragElevation) > 0.002;
     if (plyStillMoving || pointerStillMoving || anyHighlightSettling || haloVisible || now < wakeUntil) {
       rafId = requestAnimationFrame(animate);
     } else {
@@ -453,7 +518,7 @@ export async function mountChessExperience(): Promise<void> {
     wakeUntil = Math.max(wakeUntil, performance.now() + durationMs);
     if (!running && !document.hidden) {
       running = true;
-      lastTime = performance.now();
+      lastTime = -1;
       rafId = requestAnimationFrame(animate);
     }
   };
