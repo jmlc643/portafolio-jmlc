@@ -21,5 +21,15 @@ import Contact from '../components/Contact.astro';
   </main>
   <script>
     import '../scripts/ui';
+
+    const boot3D = () => {
+      import('../scripts/chess').then((mod) => mod.mountChessExperience());
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(boot3D, { timeout: 1200 });
+    } else {
+      setTimeout(boot3D, 80);
+    }
   </script>
 </Layout>

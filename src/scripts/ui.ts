@@ -45,8 +45,19 @@ for (const milestone of milestones) {
   milestone.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') activateMilestone(milestone);
   });
+  milestone.addEventListener('pointerleave', () => highlightPiece(null));
   milestone.addEventListener('focusin', () => activateMilestone(milestone));
   $('.trigger', milestone)?.addEventListener('click', () => activateMilestone(milestone));
+}
+
+const skills = $$('[data-skill]');
+for (const skill of skills) {
+  skill.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') highlightPiece(skill.dataset.square ?? null);
+  });
+  skill.addEventListener('pointerleave', () => highlightPiece(null));
+  skill.addEventListener('focusin', () => highlightPiece(skill.dataset.square ?? null));
+  skill.addEventListener('focusout', () => highlightPiece(null));
 }
 
 const cards = $$('[data-project]');
@@ -108,8 +119,19 @@ copyButton?.addEventListener('click', async () => {
 });
 
 const toggleBoard = $<HTMLButtonElement>('#toggle-board');
+function setBoardOnly(enabled: boolean) {
+  document.body.classList.toggle('board-only', enabled);
+  if (toggleBoard) {
+    toggleBoard.setAttribute('aria-pressed', String(enabled));
+    toggleBoard.textContent = enabled ? 'Mostrar contenido' : 'Ver solo el tablero';
+  }
+  document.dispatchEvent(new CustomEvent('chess:board-mode', { detail: { boardOnly: enabled } }));
+}
 toggleBoard?.addEventListener('click', () => {
-  const on = document.body.classList.toggle('board-only');
-  toggleBoard.setAttribute('aria-pressed', String(on));
-  toggleBoard.textContent = on ? 'Mostrar contenido' : 'Ver solo el tablero';
+  setBoardOnly(!document.body.classList.contains('board-only'));
+});
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && document.body.classList.contains('board-only')) {
+    setBoardOnly(false);
+  }
 });
