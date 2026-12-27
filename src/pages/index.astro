@@ -26,10 +26,18 @@ import Contact from '../components/Contact.astro';
       import('../scripts/chess').then((mod) => mod.mountChessExperience());
     };
 
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(boot3D, { timeout: 1200 });
+    const schedule3D = () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(boot3D, { timeout: 1500 });
+      } else {
+        setTimeout(boot3D, 120);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      schedule3D();
     } else {
-      setTimeout(boot3D, 80);
+      window.addEventListener('load', schedule3D, { once: true });
     }
   </script>
 </Layout>

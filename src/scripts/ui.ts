@@ -14,7 +14,8 @@ function activateTab(target: HTMLButtonElement, focus = false) {
     const selected = tab === target;
     tab.setAttribute('aria-selected', String(selected));
     tab.tabIndex = selected ? 0 : -1;
-    const panel = document.getElementById(tab.getAttribute('aria-controls')!);
+    const controlsId = tab.getAttribute('aria-controls');
+    const panel = controlsId ? document.getElementById(controlsId) : null;
     if (panel) panel.hidden = !selected;
   }
   if (focus) target.focus();
@@ -28,7 +29,8 @@ tabs.forEach((tab, index) => {
     const count = tabs.length;
     const next =
       key === 'Home' ? 0 : key === 'End' ? count - 1 : (index + (key === 'ArrowRight' ? 1 : -1) + count) % count;
-    activateTab(tabs[next]!, true);
+    const nextTab = tabs[next];
+    if (nextTab) activateTab(nextTab, true);
   });
 });
 
@@ -103,11 +105,14 @@ if ('IntersectionObserver' in window) {
 const copyButton = $<HTMLButtonElement>('#copy-email');
 const copyStatus = $('#copy-status');
 copyButton?.addEventListener('click', async () => {
-  const email = $('#email')!;
+  const email = $('#email');
+  if (!email) return;
   const notify = (message: string) => {
     copyButton.textContent = message;
     if (copyStatus) copyStatus.textContent = message;
-    setTimeout(() => (copyButton.textContent = 'Copiar correo'), 2500);
+    setTimeout(() => {
+      copyButton.textContent = 'Copiar correo';
+    }, 2500);
   };
   try {
     await navigator.clipboard.writeText(email.textContent ?? '');
@@ -115,6 +120,58 @@ copyButton?.addEventListener('click', async () => {
   } catch {
     getSelection()?.selectAllChildren(email);
     notify('Seleccionado, cópialo');
+  }
+});
+
+const contactForm = $<HTMLFormElement>('#contact-form');
+const contactSubmit = $<HTMLButtonElement>('#contact-submit');
+const formStatus = $('#form-status');
+
+contactForm?.addEventListener('submit', async (event) => {
+  const action = contactForm.getAttribute('action');
+  if (!action || contactForm.dataset.enabled !== 'true') {
+    event.preventDefault();
+    return;
+  }
+
+  event.preventDefault();
+  if (!contactForm.reportValidity()) return;
+
+  if (contactSubmit) {
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = 'Enviando jugada…';
+  }
+  if (formStatus) {
+    formStatus.removeAttribute('data-error');
+    formStatus.textContent = 'Enviando mensaje…';
+  }
+
+  try {
+    const response = await fetch(action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(contactForm),
+    });
+    const payload = (await response.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+
+    if (response.ok && payload?.success !== false) {
+      contactForm.reset();
+      if (formStatus) {
+        formStatus.textContent = 'Mensaje recibido. ¡Gracias por escribirme!';
+      }
+    } else {
+      throw new Error(payload?.message ?? 'No se pudo completar el envío.');
+    }
+  } catch {
+    if (formStatus) {
+      formStatus.dataset.error = 'true';
+      formStatus.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directo al correo.';
+    }
+  } finally {
+    if (contactSubmit) {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = 'Enviar mensaje';
+    }
   }
 });
 

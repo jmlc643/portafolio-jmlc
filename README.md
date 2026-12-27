@@ -1,43 +1,37 @@
-# Astro Starter Kit: Minimal
+# Portafolio Full Stack · Partida de la Ópera (José María Luyo Campos)
 
-```sh
-npm create astro@latest -- --template minimal
+Portafolio estático construido con **Astro 7**, **TypeScript estricto**, **CSS nativo** y **Three.js 0.188**. Al hacer scroll se reproduce en 3D (y de forma reversible) la *Partida de la Ópera* de Paul Morphy (París, 1858).
+
+## Desarrollo local
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/portafolio-jmlc
+npm run build    # genera ./dist estático
+npm run preview  # previsualiza el build de producción
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Cómo personalizar datos e imágenes
 
-## 🚀 Project Structure
+- **Datos generales y biografía:** `src/data/site.ts`
+- **Foto de perfil:** `public/img/profile.webp` (recomendado `800×1000`, WebP)
+- **Capturas de proyectos:** guarda la imagen en `public/img/projects/<proyecto>.webp` (`1200×750`, 16:10) y descomenta `image:` e `imageAlt:` en su archivo YAML dentro de `src/content/projects/*.yaml`. Mientras no exista `image`, se muestra automáticamente el recuadro de plantilla.
+- **Experiencia laboral:** agrega, edita o elimina archivos `.yaml` en `src/content/experience/`.
+- **Proyectos:** agrega, edita o elimina archivos `.yaml` en `src/content/projects/`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Activar el formulario de contacto (Web3Forms)
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+1. Obtén una clave pública gratuita en [web3forms.com](https://web3forms.com) con tu correo.
+2. En local, crea un archivo `.env` copiando `.env.example` y pega `PUBLIC_WEB3FORMS_KEY=tu_clave`.
+3. En GitHub, ve a **Settings → Secrets and variables → Actions → New repository secret** con el nombre `PUBLIC_WEB3FORMS_KEY`. Mientras no esté configurada, el formulario permanece honestamente desactivado sin simular envíos.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Despliegue en GitHub Pages
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+El workflow `.github/workflows/deploy.yml` despliega automáticamente cada `push` a `main`:
+1. En tu repositorio de GitHub (`jmlc643/portafolio-jmlc`), abre **Settings → Pages**.
+2. En **Build and deployment → Source**, elige **GitHub Actions**.
+3. Si renombras el repositorio o usas `jmlc643.github.io`, actualiza `site` y `base` en `astro.config.mjs`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Licencia de recursos 3D
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `public/models/chess-pieces.glb`: geometría extraída de *Chess Set (`chess_set`)* por **Riley Queen** en [Poly Haven](https://polyhaven.com/a/chess_set), bajo licencia **CC0 1.0 Universal (Dominio Público)**. Ver `public/models/LICENSE.md`.

@@ -184,7 +184,8 @@ html.webgl-ready #board {
 }
 
 .ply-stepper button {
-  width: 30px;
+  width: 34px;
+  min-height: 34px;
   padding: 0;
   display: grid;
   place-items: center;

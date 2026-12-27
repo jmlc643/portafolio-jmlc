@@ -1,8 +1,11 @@
-﻿---
+---
 import '../styles/components/contact.css';
 import SectionHead from './SectionHead.astro';
 import { site } from '../data/site';
-const formAction = site.formAction;
+
+const web3formsKey = site.web3formsKey?.trim();
+const actionUrl = web3formsKey ? 'https://api.web3forms.com/submit' : site.formAction;
+const isEnabled = Boolean(actionUrl);
 ---
 
 <section id="contact" class="section" data-ply="33" aria-labelledby="contact-title">
@@ -22,25 +25,34 @@ const formAction = site.formAction;
       ))}
     </ul>
 
-    <form id="contact-form" action={formAction} method="post" novalidate={!formAction}>
+    <form id="contact-form" action={actionUrl} method="post" data-enabled={String(isEnabled)} novalidate={!isEnabled}>
+      {web3formsKey && (
+        <>
+          <input type="hidden" name="access_key" value={web3formsKey} />
+          <input type="hidden" name="subject" value={`Nuevo mensaje en portafolio · ${site.name}`} />
+          <input type="hidden" name="from_name" value="Portafolio Ajedrez" />
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        </>
+      )}
       <div>
         <label for="field-name">Nombre</label>
-        <input id="field-name" name="name" autocomplete="name" required />
+        <input id="field-name" name="name" autocomplete="name" required disabled={!isEnabled} />
       </div>
       <div>
         <label for="field-email">Correo</label>
-        <input id="field-email" name="email" type="email" autocomplete="email" required />
+        <input id="field-email" name="email" type="email" autocomplete="email" required disabled={!isEnabled} />
       </div>
       <div>
         <label for="field-message">Mensaje</label>
-        <textarea id="field-message" name="message" rows="4" required></textarea>
+        <textarea id="field-message" name="message" rows="4" required disabled={!isEnabled}></textarea>
       </div>
       <div class="actions">
-        <button class="btn solid" type="submit" disabled={!formAction}>Enviar mensaje</button>
+        <button class="btn solid" id="contact-submit" type="submit" disabled={!isEnabled}>Enviar mensaje</button>
       </div>
-      {!formAction && (
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      {!isEnabled && (
         <p class="muted note">
-          El formulario aún no está conectado a un servicio de envío, por eso está desactivado. Mientras tanto,
+          Conector Web3Forms listo: define <code>PUBLIC_WEB3FORMS_KEY</code> para habilitar el envío directo. Mientras tanto,
           escríbeme al correo de arriba.
         </p>
       )}

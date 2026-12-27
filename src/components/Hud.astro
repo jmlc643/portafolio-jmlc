@@ -14,7 +14,7 @@ import ChessIcon from './ChessIcon.astro';
       <p class="hud-title"><ChessIcon type="knight" size={15} /> Partida de la Ópera · 1858</p>
       <output id="move" aria-live="off">Posición inicial</output>
       <p id="move-comment" class="hud-comment">París, 1858 · Blancas: Paul Morphy</p>
-      <div class="hud-captures" aria-label="Piezas capturadas">
+      <div class="hud-captures" role="group" aria-label="Piezas capturadas">
         <span id="captures-by-white" class="cap-row" title="Piezas negras capturadas por Morphy"></span>
         <span id="captures-by-black" class="cap-row cap-sac" title="Piezas blancas sacrificadas por Morphy"></span>
       </div>

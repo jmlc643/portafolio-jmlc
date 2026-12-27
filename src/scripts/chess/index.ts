@@ -151,8 +151,11 @@ export async function mountChessExperience(): Promise<void> {
   const ctx = maybeCtx;
 
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+  await yieldFrame();
   const pieceRecords = createOperaGamePieces();
   const piecesRig = await createPiecesRig(ctx.boardGroup, pieceRecords, `${base}/models/chess-pieces.glb`);
+  await yieldFrame();
   const blackKingActor = piecesRig.byStartSquare.get('e8') ?? null;
 
   let running = false;

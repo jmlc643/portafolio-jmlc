@@ -23,6 +23,7 @@ export const site = {
   ] satisfies { piece: Piece; square: string; area: string; items: string; note: string }[],
   photo: '/img/profile.webp',
   ogImage: '/og.png',
+  web3formsKey: (import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined) || undefined,
   formAction: undefined as string | undefined,
   game: 'Morphy contra el duque de Brunswick y el conde Isouard, París, 1858.',
 };

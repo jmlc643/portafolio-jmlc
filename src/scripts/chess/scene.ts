@@ -86,11 +86,12 @@ function createSquareMarker(color: number, opacity: number): THREE.Mesh {
 }
 
 export function createChessScene(canvas: HTMLCanvasElement): ChessSceneContext | null {
+  const isMobileViewport = window.innerWidth <= 860;
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !isMobileViewport,
       powerPreference: 'high-performance',
       alpha: true,
     });
@@ -103,7 +104,7 @@ export function createChessScene(canvas: HTMLCanvasElement): ChessSceneContext |
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileViewport ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -126,7 +127,8 @@ export function createChessScene(canvas: HTMLCanvasElement): ChessSceneContext |
   const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.75);
   keyLight.position.set(-5.5, 11.5, 5.5);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
+  const shadowRes = isMobileViewport ? 1024 : 2048;
+  keyLight.shadow.mapSize.set(shadowRes, shadowRes);
   keyLight.shadow.bias = -0.0003;
   keyLight.shadow.normalBias = 0.018;
   keyLight.shadow.camera.near = 2;

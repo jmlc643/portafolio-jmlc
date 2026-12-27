@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://jmlc643.github.io',
   base: '/portafolio-jmlc',
   trailingSlash: 'ignore',
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' },
 });
