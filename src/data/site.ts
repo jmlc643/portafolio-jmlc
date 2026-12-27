@@ -22,6 +22,7 @@ export const site = {
     { piece: 'queen', square: 'd1', area: 'Datos y APIs', items: 'REST, GraphQL, WebSockets · MySQL, PostgreSQL, MongoDB, Firebase, SQL Server, Redis', note: 'La dama lo une todo: datos y servicios conectados.' },
   ] satisfies { piece: Piece; square: string; area: string; items: string; note: string }[],
   photo: '/img/profile.webp',
+  cvUrl: '/img/cv-jose-maria-luyo.pdf' as string | undefined,
   ogImage: '/og.png',
   web3formsKey: (import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined) || undefined,
   formAction: undefined as string | undefined,

@@ -1,6 +1,8 @@
-﻿---
+---
 import '../styles/components/hero.css';
 import { site } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section id="home" class="section" data-ply="0" aria-labelledby="home-title">
@@ -14,6 +16,11 @@ import { site } from '../data/site';
     <div class="actions">
       <a class="btn solid" href="#projects">Ver proyectos</a>
       <a class="btn" href="#contact">Contactarme</a>
+      {site.cvUrl && (
+        <a class="btn" href={`${base}${site.cvUrl}`} download="CV-Jose-Maria-Luyo-Campos.pdf">
+          Descargar CV
+        </a>
+      )}
     </div>
     <p class="muted hint">Baja para jugar la partida.</p>
   </div>

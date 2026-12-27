@@ -3,6 +3,7 @@ import '../styles/components/contact.css';
 import SectionHead from './SectionHead.astro';
 import { site } from '../data/site';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const web3formsKey = site.web3formsKey?.trim();
 const actionUrl = web3formsKey ? 'https://api.web3forms.com/submit' : site.formAction;
 const isEnabled = Boolean(actionUrl);
@@ -16,6 +17,11 @@ const isEnabled = Boolean(actionUrl);
     <div class="actions">
       <button class="btn" id="copy-email" type="button">Copiar correo</button>
       <a class="btn" href={`mailto:${site.email}`}>Abrir mi correo</a>
+      {site.cvUrl && (
+        <a class="btn" href={`${base}${site.cvUrl}`} download="CV-Jose-Maria-Luyo-Campos.pdf">
+          Descargar CV
+        </a>
+      )}
     </div>
     <p class="sr-only" id="copy-status" role="status"></p>
 
