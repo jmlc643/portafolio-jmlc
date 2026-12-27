@@ -123,7 +123,7 @@ function setBoardOnly(enabled: boolean) {
   document.body.classList.toggle('board-only', enabled);
   if (toggleBoard) {
     toggleBoard.setAttribute('aria-pressed', String(enabled));
-    toggleBoard.textContent = enabled ? 'Mostrar contenido' : 'Ver solo el tablero';
+    toggleBoard.textContent = enabled ? 'Mostrar texto' : 'Ver tablero';
   }
   document.dispatchEvent(new CustomEvent('chess:board-mode', { detail: { boardOnly: enabled } }));
 }

@@ -131,10 +131,10 @@ export function createChessScene(canvas: HTMLCanvasElement): ChessSceneContext |
   keyLight.shadow.normalBias = 0.018;
   keyLight.shadow.camera.near = 2;
   keyLight.shadow.camera.far = 26;
-  keyLight.shadow.camera.left = -6.5;
-  keyLight.shadow.camera.right = 6.5;
-  keyLight.shadow.camera.top = 6.5;
-  keyLight.shadow.camera.bottom = -6.5;
+  keyLight.shadow.camera.left = -6.8;
+  keyLight.shadow.camera.right = 6.8;
+  keyLight.shadow.camera.top = 6.8;
+  keyLight.shadow.camera.bottom = -6.8;
   scene.add(keyLight);
 
   const coolRim = new THREE.DirectionalLight(0x9bb8eb, 1.15);
@@ -204,6 +204,17 @@ export function createChessScene(canvas: HTMLCanvasElement): ChessSceneContext |
   const outerBrassTrim = new THREE.Mesh(new THREE.BoxGeometry(9.28, 0.08, 9.28), brassMat);
   outerBrassTrim.position.y = -0.19;
   boardGroup.add(outerBrassTrim);
+
+  const railGeo = new THREE.BoxGeometry(0.76, 0.08, 5.6);
+  const railTrimGeo = new THREE.BoxGeometry(0.84, 0.04, 5.68);
+  for (const side of [-1, 1]) {
+    const rail = new THREE.Mesh(railGeo, ebonyFrameMat);
+    rail.position.set(side * 5.22, -0.18, 0);
+    rail.receiveShadow = true;
+    const railTrim = new THREE.Mesh(railTrimGeo, brassMat);
+    railTrim.position.set(side * 5.22, -0.21, 0);
+    boardGroup.add(rail, railTrim);
+  }
 
   const filesTex = createCoordinatesTexture();
   const ranksTex = createRanksTexture();

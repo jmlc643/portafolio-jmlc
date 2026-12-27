@@ -10,5 +10,5 @@ demo: https://open-reper-cyan-grass.reflex.run/
 repositories:
   - { label: Repositorio, url: "https://github.com/JamesDroide/Open_Reper" }
 # image: /img/projects/open-reper.webp
-square: d2
+square: c1
 order: 4

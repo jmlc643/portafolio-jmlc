@@ -9,9 +9,27 @@ import ChessIcon from './ChessIcon.astro';
 </div>
 
 <aside id="hud" aria-label="Partida de la Ópera" hidden>
-  <p class="hud-title"><ChessIcon type="knight" size={16} /> Partida de la Ópera · Morphy, 1858</p>
-  <output id="move" aria-live="off">Posición inicial</output>
-  <p id="move-comment" class="hud-comment">París, 1858 · Blancas: Paul Morphy</p>
+  <div class="hud-top">
+    <div class="hud-info">
+      <p class="hud-title"><ChessIcon type="knight" size={15} /> Partida de la Ópera · 1858</p>
+      <output id="move" aria-live="off">Posición inicial</output>
+      <p id="move-comment" class="hud-comment">París, 1858 · Blancas: Paul Morphy</p>
+      <div class="hud-captures" aria-label="Piezas capturadas">
+        <span id="captures-by-white" class="cap-row" title="Piezas negras capturadas por Morphy"></span>
+        <span id="captures-by-black" class="cap-row cap-sac" title="Piezas blancas sacrificadas por Morphy"></span>
+      </div>
+    </div>
+    <canvas id="mini-board" width="136" height="136" aria-hidden="true"></canvas>
+  </div>
+
   <div id="progress" aria-hidden="true"><div id="progress-fill"></div></div>
-  <button id="toggle-board" type="button" aria-pressed="false">Ver solo el tablero</button>
+
+  <div class="hud-controls">
+    <div class="ply-stepper" role="group" aria-label="Control de jugadas">
+      <button id="prev-ply" type="button" aria-label="Jugada anterior" title="Jugada anterior">◀</button>
+      <span id="ply-counter" class="ply-count">0 / 33</span>
+      <button id="next-ply" type="button" aria-label="Siguiente jugada" title="Siguiente jugada">▶</button>
+    </div>
+    <button id="toggle-board" type="button" aria-pressed="false">Ver tablero</button>
+  </div>
 </aside>
