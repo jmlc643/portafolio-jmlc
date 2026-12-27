@@ -96,11 +96,12 @@
       opacity: 1;
     }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 560px) {
     .portrait {
       float: none;
-      width: 108px;
-      margin: 0 0 14px;
+      width: 148px;
+      margin: 4px auto 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
     .skill {
       gap: 10px;
